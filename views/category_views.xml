@@ -1,0 +1,49 @@
+<openerp>
+    <data>
+        <record id="book_category_list_view" model="ir.ui.view">
+            <field name="name">book.category.list</field>
+            <field name="model">book.category</field>
+            <field name="arch" type="xml">
+                <tree string="Book Categories">
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="book_count"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="book_category_form_view" model="ir.ui.view">
+            <field name="name">book.category.form</field>
+            <field name="model">book.category</field>
+            <field name="arch" type="xml">
+                <form string="Category Info" version="7.0">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="description"/>
+                            <field name="book_count"/>
+                        </group>
+                        <notebook>
+                            <page string="Books List">
+                                <field name="book_ids">
+                                    <tree string="Books in Category" editable="bottom">
+                                        <field name="name"/>
+                                        <field name="author"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="book_category_action" model="ir.actions.act_window">
+            <field name="name">Book Categories</field>
+            <field name="res_model">book.category</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</openerp>

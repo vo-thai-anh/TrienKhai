@@ -1,0 +1,64 @@
+<openerp>
+    <data>
+        <record id="book_list_view" model="ir.ui.view">
+            <field name="name">book.book.list</field>
+            <field name="model">book.book</field>
+            <field name="arch" type="xml">
+                <tree string="Books List">
+                    <field name="name"/>
+                    <field name="author"/>
+                    <field name="isbn"/>
+                    <field name="category_id"/>
+                    <field name="state"/>
+                    <field name="quantity"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="book_form_view" model="ir.ui.view">
+            <field name="name">book.book.form</field>
+            <field name="model">book.book</field>
+            <field name="arch" type="xml">
+                <form string="Book Info" version="7.0">
+                    <header>
+                        <button name="action_mark_available" type="object" string="Mark Available" class="oe_highlight"/>
+                        <button name="action_mark_checked_out" type="object" string="Mark Checked Out"/>
+                        <button name="action_mark_lost" type="object" string="Mark Lost"/>
+                        <button name="action_mark_damaged" type="object" string="Mark Damaged"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="author"/>
+                                <field name="isbn"/>
+                            </group>
+                            <group>
+                                <field name="category_id"/>
+                                <field name="publication_date"/>
+                                <field name="price"/>
+                            </group>
+                            <group>
+                                <field name="quantity"/>
+                                <field name="summary"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="book_action" model="ir.actions.act_window">
+            <field name="name">Books</field>
+            <field name="res_model">book.book</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create">
+                    Click để tạo cuốn sách đầu tiên.
+                </p>
+            </field>
+        </record>
+    </data>
+</openerp>

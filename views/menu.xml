@@ -1,0 +1,19 @@
+
+<openerp>
+
+    <data>
+        <menuitem id="nha_sach_root_menu" name="Nha Sach" sequence="10"/>
+
+        <menuitem id="book_menu" 
+                  name="Books" 
+                  parent="nha_sach_root_menu" 
+                  action="book_action" 
+                  sequence="10"/>
+
+        <menuitem id="book_category_menu" 
+                  name="Book Categories" 
+                  parent="nha_sach_root_menu" 
+                  action="book_category_action" 
+                  sequence="20"/>
+    </data>
+</openerp>
