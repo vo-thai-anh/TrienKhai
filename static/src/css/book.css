@@ -1,0 +1,44 @@
+/* Book Management Styles */
+
+.openerp .oe_book_dashboard {
+    background-color: #f5f5f5;
+    padding: 10px;
+}
+
+.openerp .oe_book_dashboard .oe_book_stat {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 5px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.openerp .oe_book_dashboard .oe_book_stat .oe_book_value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #337ab7;
+}
+
+.openerp .oe_book_dashboard .oe_book_stat .oe_book_label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.openerp .oe_book_list .oe_book_available {
+    background-color: #d4edda;
+}
+
+.openerp .oe_book_list .oe_book_checked_out {
+    background-color: #fff3cd;
+}
+
+.openerp .oe_book_list .oe_book_lost {
+    background-color: #f8d7da;
+}
+
+.openerp .oe_book_list .oe_book_damaged {
+    background-color: #f5c6cb;
+}

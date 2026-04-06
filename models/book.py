@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from openerp.osv import osv, fields
+
 class book_book(osv.osv):
     _name = 'book.book'
     _description = 'Book'
@@ -18,23 +19,20 @@ class book_book(osv.osv):
             ('damaged', 'Damaged')
         ], 'Status'),
         'summary': fields.text('Summary'),
-    }
-
-    # Các giá trị mặc định được khai báo trong _defaults
+        'color': fields.integer('Color Index'),
+}
     _defaults = {
         'state': 'available',
         'quantity': 1,
     }
 
-    # Hàm xử lý nút bấm (Action) trong bản 7.0 cần có các tham số cr, uid, ids
+    # Các hàm xử lý nút bấm (Sửa trạng thái nhanh)
     def action_mark_available(self, cr, uid, ids, context=None):
         return self.write(cr, uid, ids, {'state': 'available'}, context=context)
-
-    def action_mark_checked_out(self, cr, uid, ids, context=None):
-        return self.write(cr, uid, ids, {'state': 'checked_out'}, context=context)
-
+    
     def action_mark_lost(self, cr, uid, ids, context=None):
         return self.write(cr, uid, ids, {'state': 'lost'}, context=context)
 
-    def action_mark_damaged(self, cr, uid, ids, context=None):
-        return self.write(cr, uid, ids, {'state': 'damaged'}, context=context)
+    def action_delete(self, cr, uid, ids, context=None):
+        self.unlink(cr, uid, ids, context=context)
+        return {'type': 'ir.actions.act_window_close'}

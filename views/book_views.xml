@@ -1,16 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
 <openerp>
     <data>
+        <record id="book_kanban_view" model="ir.ui.view">
+            <field name="name">book.book.kanban</field>
+            <field name="model">book.book</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state">
+                    <field name="name"/>
+                    <field name="author"/>
+                    <field name="color"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_style_global_click">
+                                <div class="oe_kanban_content">
+                                    <div><b><field name="name"/></b></div>
+                                    <div class="oe_kanban_footer_left">
+                                        <field name="author"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="state" widget="kanban_label_selection" options="{'classes': {'available': 'success', 'lost': 'danger', 'damaged': 'warning'}}"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
         <record id="book_list_view" model="ir.ui.view">
-            <field name="name">book.book.list</field>
+            <field name="name">book.book.tree</field>
             <field name="model">book.book</field>
             <field name="arch" type="xml">
                 <tree string="Books List">
                     <field name="name"/>
                     <field name="author"/>
-                    <field name="isbn"/>
                     <field name="category_id"/>
                     <field name="state"/>
-                    <field name="quantity"/>
                 </tree>
             </field>
         </record>
@@ -21,27 +47,21 @@
             <field name="arch" type="xml">
                 <form string="Book Info" version="7.0">
                     <header>
-                        <button name="action_mark_available" type="object" string="Mark Available" class="oe_highlight"/>
-                        <button name="action_mark_checked_out" type="object" string="Mark Checked Out"/>
-                        <button name="action_mark_lost" type="object" string="Mark Lost"/>
-                        <button name="action_mark_damaged" type="object" string="Mark Damaged"/>
-                        <field name="state" widget="statusbar"/>
+                        <button name="action_delete" type="object" string="Xóa" class="oe_link" attrs="{'invisible':[('name','=','')]}"/>
+                        <field name="state" widget="statusbar" clickable="True"/>
                     </header>
                     <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Tiêu đề sách..."/></h1>
+                        </div>
                         <group>
                             <group>
-                                <field name="name"/>
                                 <field name="author"/>
-                                <field name="isbn"/>
-                            </group>
-                            <group>
                                 <field name="category_id"/>
-                                <field name="publication_date"/>
-                                <field name="price"/>
                             </group>
                             <group>
+                                <field name="price"/>
                                 <field name="quantity"/>
-                                <field name="summary"/>
                             </group>
                         </group>
                     </sheet>
@@ -49,15 +69,60 @@
             </field>
         </record>
 
-        <record id="book_action" model="ir.actions.act_window">
-            <field name="name">Books</field>
-            <field name="res_model">book.book</field>
-            <field name="view_type">form</field>
-            <field name="view_mode">tree,form</field>
-            <field name="help" type="html">
-                <p class="oe_view_nocontent_create">
-                    Click để tạo cuốn sách đầu tiên.
-                </p>
+        <record id="book_add_form_view" model="ir.ui.view">
+            <field name="name">book.book.add.form</field>
+            <field name="model">book.book</field>
+            <field name="arch" type="xml">
+                <form string="Add New Book" version="7.0">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Nhập tiêu đề sách..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="author" placeholder="Tên tác giả"/>
+                                <field name="category_id" placeholder="Chọn loại sách"/>
+                            </group>
+                            <group>
+                                <field name="price" placeholder="Giá sách (VNĐ)"/>
+                                <field name="quantity" placeholder="Số lượng"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="isbn" placeholder="Mã ISBN"/>
+                            <field name="publication_date"/>
+                        </group>
+                        <field name="summary" placeholder="Mô tả về sách..."/>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="book_delete_form_view" model="ir.ui.view">
+            <field name="name">book.book.delete.form</field>
+            <field name="model">book.book</field>
+            <field name="arch" type="xml">
+                <form string="Delete Book" version="7.0">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1><field name="name" placeholder="Tiêu đề sách..."/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="author"/>
+                                <field name="category_id"/>
+                            </group>
+                            <group>
+                                <field name="price"/>
+                                <field name="quantity"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button string="Xóa" class="oe_highlight" type="object" name="unlink"/>
+                        <button string="Hủy" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
             </field>
         </record>
     </data>

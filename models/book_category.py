@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from openerp.osv import osv, fields
+
 class book_category(osv.osv):
     _name = 'book.category'
     _description = 'Book Category'
@@ -15,4 +16,7 @@ class book_category(osv.osv):
         'description': fields.text('Description'),
         'book_ids': fields.one2many('book.book', 'category_id', 'Books'),
         'book_count': fields.function(_compute_book_count, type='integer', string='Number of Books'),
+    }
+
+    _defaults = {
     }
